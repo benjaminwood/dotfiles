@@ -14,7 +14,7 @@ chezmoi diff        # review first
 chezmoi apply
 ```
 
-chezmoi uses the clone directly as its source, so edit files there and run `chezmoi apply`. For files an app rewrites itself (Karabiner), run `chezmoi re-add` afterwards. Machine-local files such as `~/.cf2_secrets` are sourced if present and never committed.
+chezmoi uses the clone directly as its source, so edit files there and run `chezmoi apply`. For files an app rewrites itself (Karabiner), run `chezmoi re-add` afterwards.
 
 ### Docker / Linux
 

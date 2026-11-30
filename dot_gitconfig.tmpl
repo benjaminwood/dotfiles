@@ -28,9 +28,10 @@
 {{- end }}
 [alias]
 	fixup = "!fn() { _FIXUP_COMMIT=`git log -n 50 --pretty=format:'%h %s' --no-merges | fzf | cut -c -7` && git commit -m \"fixup! ${_FIXUP_COMMIT}\" && GIT_EDITOR=true git rebase --autosquash -i ${_FIXUP_COMMIT}^; }; fn"
-{{- if and .is_nixos (eq .chezmoi.hostname "eldar") }}
-# Eldar's VM: machine-local settings that don't belong in a public repo (the
-# commit email per GitHub org). Last, so it can override the above.
+{{- if or .is_macos (and .is_nixos (eq .chezmoi.hostname "eldar")) }}
+# Machine-local settings that don't belong in a public repo (e.g. a work
+# commit email on macOS, the per-org email on Eldar's VM). Last, so it can
+# override the above. A missing file is ignored.
 [include]
 	path = ~/.gitconfig.local
 {{- end }}
